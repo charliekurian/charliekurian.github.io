@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Tesla</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 440px; margin: 48px auto; padding: 0 20px; color: #111; }
+  h1 { font-size: 22px; }
+  p { color: #555; line-height: 1.5; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; margin: 12px 0; }
+  button { width: 100%; padding: 14px; font-size: 16px; font-weight: 600; background: #111; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Sign in with Tesla</h1>
+  <p>Paste your Tesla Developer <strong>Client ID</strong> below and tap Continue to authorize your vehicle.</p>
+  <input id="cid" type="text" placeholder="Client ID" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button onclick="go()">Continue to Tesla</button>
+  <script>
+    function go() {
+      const cid = document.getElementById('cid').value.trim();
+      if (!cid) { alert('Please paste your Client ID first.'); return; }
+      const u = new URL('https://auth.tesla.com/oauth2/v3/authorize');
+      u.searchParams.set('response_type', 'code');
+      u.searchParams.set('client_id', cid);
+      u.searchParams.set('redirect_uri', 'https://charliekurian.github.io/callback');
+      u.searchParams.set('scope', 'openid offline_access vehicle_device_data vehicle_cmds vehicle_charging_cmds vehicle_location');
+      u.searchParams.set('state', '1kwvHGchkIJa07KC2-OL_g');
+      u.searchParams.set('code_challenge', 'x57qcSUR0pUHMlHqphZj-4pOv0xbzR9PJkAdaEzZDmo');
+      u.searchParams.set('code_challenge_method', 'S256');
+      u.searchParams.set('prompt', 'login');
+      window.location.href = u.toString();
+    }
+  </script>
+</body>
+</html>
